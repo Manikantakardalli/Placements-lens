@@ -2,7 +2,7 @@
 
 An AI-powered resume analyzer and interview preparation tool built to help students and job seekers align their resumes with specific job descriptions.
 
-**Live Demo:** [https://YOUR_VERCEL_URL.vercel.app](https://placements-lens.vercel.app)  
+**Live Demo:** [https://placements-lens.vercel.app](https://placements-lens.vercel.app)  
 **Repository:** [https://github.com/Manikantakardalli/Placements-lens](https://github.com/Manikantakardalli/Placements-lens)
 
 ---
@@ -31,21 +31,4 @@ An AI-powered resume analyzer and interview preparation tool built to help stude
 
 ## 🔒 Architecture & Security
 
-All AI requests are routed through a server-side Next.js API endpoint (`/api/analyze`) rather than directly from the client. This keeps the `GEMINI_API_KEY` isolated on the server (via `.env.local` locally and Vercel Environment Variables in production) and prevents exposing secret keys in the browser.
-
-Resume text is sent only for the active analysis and is not stored in a public database. Your last 5 results are saved locally in your browser.
-
----
-
-## 🚀 Getting Started Locally
-
-### Prerequisites
-- Node.js 18+
-- A Google Gemini API key from [Google AI Studio](https://aistudio.google.com/)
-
-### Installation
-
-1. **Clone the repository**
-   ```bash
-   git clone [https://github.com/Manikantakardalli/Placements-lens.git](https://github.com/Manikantakardalli/Placements-lens.git)
-   cd Placements-lens
+All AI requests are routed through a server-side Next.js API endpoint (`/api/analyze`) rather than directly from the client. This keeps the `GEMINI_API_KEY` isolated on the server (via `.env.local` locally and Vercel
