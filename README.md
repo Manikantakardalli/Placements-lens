@@ -1,81 +1,51 @@
-# PlacementLens
+# PlacementLens 🎯
 
-PlacementLens helps students compare a resume with a job description, find relevant strengths and gaps, refine resume bullets without inventing experience, and practice role-specific interview questions.
+An AI-powered resume analyzer and interview preparation tool built to help students and job seekers align their resumes with specific job descriptions.
 
-## Architecture
+**Live Demo:** [https://YOUR_VERCEL_URL.vercel.app](https://placements-lens.vercel.app)  
+**Repository:** [https://github.com/Manikantakardalli/Placements-lens](https://github.com/Manikantakardalli/Placements-lens)
 
-```mermaid
-flowchart LR
-  Student[Student browser] -->|Resume text or PDF + job description| UI[Next.js App Router UI]
-  UI -->|POST /api/analyze| Analyze[Analyze route]
-  Analyze -->|PDF bytes| PDF[pdf-parse text extraction]
-  Analyze -->|Prompt| AI[Gemini or OpenAI API]
-  AI -->|Generated JSON| Validate[Zod schema validation]
-  Validate -->|Analysis result| UI
-  UI -->|POST /api/feedback| Feedback[Interview feedback route]
-  Feedback --> AI
-  UI -->|Analysis results only| Local[Browser localStorage: last 5]
-```
+---
 
-The browser sends resume content to the configured AI provider through a server-side route. Provider keys remain on the server. PDF extraction also happens server-side. Zod validates all generated results before they reach the UI. Resume text is not written to a database or saved in browser history; the last five result summaries and job descriptions are kept in localStorage on the current browser.
+## ✨ Features
 
-## Setup
+- **Resume & JD Input:** Upload a text-based PDF resume (up to 8 MB) or paste resume text directly alongside a target job description.
+- **0–100 Fit Score:** Calculates a role alignment score with a concise summary of overall fit.
+- **Keyword Gap Analysis:** Highlights skills already demonstrated on the resume versus requirements that are missing or need stronger evidence.
+- **AI Bullet Rewriting:** Generates tailored suggestions to strengthen resume bullet points for the target role.
+- **Interactive Mock Interviews:** Produces 5 role-specific interview practice questions to help candidates prepare for technical and behavioral rounds.
+- **Sample Data Mode:** Includes a one-click **"Load sample resume & JD"** button for instant testing and demos.
+- **Export & Print:** Download analysis results as a Markdown (`.md`) file or print directly from the browser.
 
-Requirements: Node.js 20.9 or newer and an API key from either Google AI Studio (Gemini) or OpenAI.
+---
 
-1. Install dependencies:
+## 🛠️ Tech Stack
 
+- **Framework:** [Next.js](https://nextjs.org/) (App Router) & [TypeScript](https://www.typescriptlang.org/)
+- **Styling:** [Tailwind CSS](https://tailwindcss.com/)
+- **AI Integration:** Google Gemini API (`gemini-3.5-flash-lite` via `v1beta` `generateContent` endpoint)
+- **Validation:** [Zod](https://zod.dev/) for structured response validation
+- **Deployment:** [Vercel](https://vercel.com/) with automatic CI/CD from GitHub
+
+---
+
+## 🔒 Architecture & Security
+
+All AI requests are routed through a server-side Next.js API endpoint (`/api/analyze`) rather than directly from the client. This keeps the `GEMINI_API_KEY` isolated on the server (via `.env.local` locally and Vercel Environment Variables in production) and prevents exposing secret keys in the browser.
+
+Resume text is sent only for the active analysis and is not stored in a public database. Your last 5 results are saved locally in your browser.
+
+---
+
+## 🚀 Getting Started Locally
+
+### Prerequisites
+- Node.js 18+
+- A Google Gemini API key from [Google AI Studio](https://aistudio.google.com/)
+
+### Installation
+
+1. **Clone the repository**
    ```bash
-   npm install
-   ```
-
-2. Copy `.env.example` to `.env.local` and add at least one API key:
-
-   ```dotenv
-   GEMINI_API_KEY=your-gemini-api-key
-   # Or use OPENAI_API_KEY instead.
-   ```
-
-   If both are set, Gemini is used. API keys are read only in server routes and must not use a `NEXT_PUBLIC_` prefix.
-
-3. Start the development server:
-
-   ```bash
-   npm run dev
-   ```
-
-4. Open [http://localhost:3000](http://localhost:3000), use **Load sample resume & JD** for a demo, or add your own resume and role.
-
-5. Before deployment, run:
-
-   ```bash
-   npm run typecheck
-   npm run build
-   ```
-
-## Screenshot placeholders
-
-Replace these placeholders with current captures when preparing a deployment or portfolio page:
-
-- **Workspace:** `[Screenshot placeholder — resume and job description inputs]`
-- **Match report:** `[Screenshot placeholder — fit score, skills, and bullet suggestions]`
-- **Interview practice:** `[Screenshot placeholder — tailored questions and answer feedback]`
-
-## Privacy and safety
-
-- Resume content is sent to the configured AI provider to produce the requested analysis; review that provider's data practices before use.
-- PlacementLens does not persist resume text to a public database. Analysis results and job descriptions for the last five runs are stored locally in the browser until history is cleared.
-- Generated match scores are guidance, not hiring predictions. Check every suggestion and only use bullets that accurately describe your experience.
-
-## Current limitations and future improvements
-
-1. **Scanned PDFs:** the MVP extracts embedded text only; image-only or poorly encoded PDFs need OCR or pasted text.
-2. **No accounts or synchronized history:** saved results are browser-local and can be lost when browser storage is cleared. A consent-based account and encrypted storage could make history portable.
-3. **No distributed abuse controls:** the MVP limits input sizes and request duration, but a public deployment should add authentication, provider-spend safeguards, and shared rate limiting.
-
-## Scripts
-
-- `npm run dev` — local development
-- `npm run typecheck` — TypeScript check
-- `npm run build` — production build
-- `npm start` — serve the production build
+   git clone [https://github.com/Manikantakardalli/Placements-lens.git](https://github.com/Manikantakardalli/Placements-lens.git)
+   cd Placements-lens
